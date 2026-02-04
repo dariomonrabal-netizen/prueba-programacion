@@ -88,7 +88,7 @@ public class Visual {
 		JTextArea textArea = new JTextArea();
 		textArea.setBounds(301, 35, 141, 176);
 		frame.getContentPane().add(textArea);
-
+// SDRFGSRG
 		JButton btnActualizar = new JButton("Actualizar");
 		btnActualizar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
