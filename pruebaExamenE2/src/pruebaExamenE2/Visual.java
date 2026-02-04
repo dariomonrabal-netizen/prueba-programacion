@@ -12,6 +12,8 @@ import java.util.HashMap;
 import javax.swing.JTextArea;
 import javax.swing.JScrollBar;
 import javax.swing.JScrollPane;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 public class Visual {
 
@@ -88,6 +90,15 @@ public class Visual {
 		frame.getContentPane().add(textArea);
 
 		JButton btnActualizar = new JButton("Actualizar");
+		btnActualizar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				textArea.setText("");
+				for (String palabra: traduccion.keySet()) {
+					String traduccionPalabra = traduccion.get(palabra);
+					textArea.append(palabra + " -> " + traduccionPalabra + "\n");
+				}
+			}
+		});
 		btnActualizar.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
